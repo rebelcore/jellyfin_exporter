@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1
+* [ENHANCEMENT] Add `--jellyfin.token-file` (`JELLYFIN_TOKEN_FILE`) to read the API token from a file, such as a Docker or Kubernetes secret; it is read again on every scrape, so a rotated token takes effect without a restart #134
+* [ENHANCEMENT] Stop at startup when the API token is empty or only whitespace, or the token file can't be read, instead of failing every scrape #134
+* [BUG FIX] Emit `jellyfin_up` as 0 when the Jellyfin settings can't be read, such as a token file removed while the exporter runs, instead of leaving it out of the scrape #134
+* [CLEANUP] Upgrade Go toolchain to 1.27.4
+* [CLEANUP] Update dependencies (common 0.74.0, exporter-toolkit 0.21.0, go-systemd 22.8.0, kong 1.17.0, x/crypto 0.60.0, x/net 0.63.0)
+* [CLEANUP] Update the embedded fallback CA roots to the 2026-12-02 bundle
+
 ## 1.6.0
 * [CHANGE] Remove the `last_seen` and `total_play_time` labels from `jellyfin_activity_count`, which created a new series every minute #128
 * [CHANGE] Build the container image from scratch; it holds only the exporter binary, has no shell and runs as user 65534
